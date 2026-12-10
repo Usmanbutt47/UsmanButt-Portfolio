@@ -6,6 +6,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Braces, Code2, Github, Linkedin, M
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/usman-butt-aa558b178/";
 const BEHANCE_URL = "https://www.behance.net/usmanbutt47";
+const BASE_PATH = process.env.NODE_ENV === "production" ? "/UsmanButt-Portfolio" : "";
 
 const skills = ["Figma", "UI/UX Design", "HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js", "Angular", "Tailwind CSS", "SCSS", "Bootstrap", "shadcn/ui", "Git"];
 const projects = [
@@ -65,7 +66,7 @@ export default function Portfolio() {
         <div className="grid gap-5 lg:grid-cols-3">
           {projects.map(project => <a href={project.url} target="_blank" rel="noreferrer" key={project.n} className="panel group overflow-hidden rounded-2xl transition hover:-translate-y-1 hover:border-cyan-300/25" aria-label={`View ${project.title} on Behance`}>
             <div className={`relative aspect-[16/10] overflow-hidden ${project.color === "pink" ? "bg-[#21162c]" : project.color === "violet" ? "bg-[#1a1930]" : "bg-[#10212c]"}`}>
-              <Image src={project.image} alt={`${project.title} project preview`} fill sizes="(max-width: 1024px) 100vw, 360px" className="object-cover transition duration-500 group-hover:scale-[1.03]" />
+              <Image src={`${BASE_PATH}${project.image}`} alt={`${project.title} project preview`} fill sizes="(max-width: 1024px) 100vw, 360px" className="object-cover transition duration-500 group-hover:scale-[1.03]" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#080d16]/70 via-transparent to-transparent" />
               <span className="absolute bottom-4 left-5 font-mono text-xs text-white/50">{project.n} / 12</span>
             </div>
